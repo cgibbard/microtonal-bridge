@@ -12,17 +12,7 @@
     in
     {
       packages = forAllSystems (pkgs: {
-        default = pkgs.haskellPackages.callCabal2nix "microtonal-bridge" (pkgs.lib.fileset.toSource {
-          root = ./.;
-          fileset = pkgs.lib.fileset.unions [
-            ./microtonal-bridge.cabal
-            ./app
-            ./cbits
-            ./scales
-            ./src
-            ./test
-          ];
-        }) { };
+        default = import ./default.nix { inherit pkgs; };
       });
 
       devShells = forAllSystems (pkgs: {
