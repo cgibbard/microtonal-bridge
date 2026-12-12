@@ -1,0 +1,37 @@
+cabal-version:      3.0
+name:               microtonal-bridge
+version:            0.1.0.0
+synopsis:           MIDI bridge from channel-per-octave microtonal input to MPE
+build-type:         Simple
+extra-source-files:
+  cbits/bridge.h
+  scales/31edo.scl
+
+common shared
+  default-language: GHC2021
+  ghc-options:      -Wall
+  cc-options:       -O2 -Wall
+  build-depends:    base >=4.16 && <5
+
+library
+  import:          shared
+  hs-source-dirs:  src
+  exposed-modules: Bridge
+  c-sources:       cbits/bridge.c
+
+executable microtonal-bridge
+  import:          shared
+  hs-source-dirs:  app
+  main-is:         Main.hs
+  c-sources:       cbits/alsa.c
+  -- for the interruptible call in Main
+  ghc-options:     -threaded
+  extra-libraries: asound
+  build-depends:   microtonal-bridge
+
+test-suite test
+  import:         shared
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Main.hs
+  build-depends:  microtonal-bridge
